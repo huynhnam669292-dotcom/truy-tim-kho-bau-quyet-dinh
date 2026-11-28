@@ -1,0 +1,115 @@
+@keyframes heroIdle {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5%) scale(1.015);
+  }
+}
+
+@keyframes heroThink {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-2deg) translateY(-1.5%);
+  }
+}
+
+@keyframes heroCheer {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-8%) scale(1.06);
+  }
+  70% {
+    transform: translateY(-2%) scale(1.02);
+  }
+}
+
+@keyframes chestGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.7));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(251, 191, 36, 1));
+    transform: scale(1.03);
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.6) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx, 0px), var(--ty, -60px)) scale(1.25) rotate(160deg);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popValue {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.sprite-img.anim-normal {
+  animation: heroIdle 2.8s ease-in-out infinite;
+}
+
+.sprite-img.anim-think {
+  animation: heroThink 2.2s ease-in-out infinite;
+}
+
+.sprite-img.anim-cheer {
+  animation: heroCheer 0.9s ease-in-out infinite;
+}
+
+.sprite-img.anim-chest {
+  animation: chestGlow 1.8s ease-in-out infinite;
+}
+
+.backdrop-img.is-transitioning {
+  animation: backdropFade 0.35s ease;
+}
+
+.hud-value.is-pop {
+  animation: popValue 0.4s ease;
+}
+
+.fx-sparkle {
+  position: absolute;
+  font-size: 1.25rem;
+  animation: sparkleBurst 1s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite-img,
+  .backdrop-img,
+  .hud-value,
+  .fx-sparkle {
+    animation: none !important;
+  }
+}

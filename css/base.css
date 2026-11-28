@@ -1,0 +1,61 @@
+:root {
+  --font-main: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --bg-sky-top: #d9f3ff;
+  --bg-sky-bottom: #fef3c7;
+  --surface-card: #fffdf5;
+  --surface-warm: #fef7dc;
+  --border-wood: #92400e;
+  --border-soft: #e6c98a;
+
+  --text-dark: #291d11;
+  --text-muted: #6b4f35;
+
+  --accent-gold: #f59e0b;
+  --accent-gold-dark: #d97706;
+  --accent-teal: #0ea5e9;
+  --accent-green: #10b981;
+  --accent-green-dark: #059669;
+  --accent-rose: #e11d48;
+
+  --shadow-card: 0 8px 20px rgba(84, 48, 12, 0.14);
+  --shadow-btn: 0 4px 0 #b45309;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-main);
+  color: var(--text-dark);
+  background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-bottom) 100%);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+[hidden] {
+  display: none !important;
+}

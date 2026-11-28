@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Truy Tìm Kho Báu Quyết Định</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <!-- Thanh HUD hiển thị đúng 4 biến + 1 danh sách của Scratch -->
+      <header class="hud-bar" id="hudBar" aria-label="Thông số trò chơi">
+        <div class="hud-stats">
+          <div class="hud-pill hud-pill--land">
+            <span class="hud-label">Vùng đất hiện tại</span>
+            <span class="hud-value" id="varCurrentLand">ĐẢO DỪNG</span>
+          </div>
+          <div class="hud-pill hud-pill--challenge">
+            <span class="hud-label">Thử thách (1-24)</span>
+            <span class="hud-value" id="varChallenge">1</span>
+          </div>
+          <div class="hud-pill hud-pill--score">
+            <span class="hud-label">Điểm số</span>
+            <span class="hud-value" id="varScore">0</span>
+          </div>
+          <div class="hud-pill hud-pill--keys">
+            <span class="hud-label">CHÌA KHOÁ NĂNG LỰC</span>
+            <span class="hud-value" id="varPowerKeys">0</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button
+            type="button"
+            class="hud-btn hud-btn--bag"
+            id="btnToggleBag"
+            aria-expanded="false"
+            aria-controls="inventoryDrawer"
+          >
+            <span aria-hidden="true">🗝️</span>
+            <span class="hud-btn-text">CHÌA KHOÁ KHO BÁU</span>
+            <span class="bag-badge" id="bagCountBadge">0</span>
+          </button>
+          <button
+            type="button"
+            class="hud-btn hud-btn--sound"
+            id="btnToggleSound"
+            aria-pressed="false"
+            title="Bật/Tắt âm thanh"
+          >
+            <span id="soundIcon" aria-hidden="true">🔊</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Vùng làm việc chính: Sân khấu 4:3 + Bảng tương tác không chồng lấn -->
+      <div class="workspace-body">
+        <main class="stage-region">
+          <div class="stage-frame" id="stageFrame" role="region" aria-label="Sân khấu trò chơi 4:3">
+            <img
+              id="backdropImg"
+              class="backdrop-img"
+              src="assets/backdrops/dao-bat-dau.png"
+              alt="Bối cảnh đảo"
+            />
+
+            <!-- Nhân vật chính Normal -->
+            <div class="sprite-anchor" id="heroAnchor" hidden>
+              <img
+                id="heroImg"
+                class="sprite-img"
+                src="assets/sprites/normal.png"
+                alt="Thợ săn kho báu"
+              />
+            </div>
+
+            <!-- Rương kho báu -->
+            <div class="sprite-anchor" id="chestAnchor" hidden>
+              <img
+                id="chestImg"
+                class="sprite-img"
+                src="assets/sprites/chest-open.png"
+                alt="Rương kho báu"
+              />
+            </div>
+
+            <!-- Hiệu ứng hạt ăn mừng -->
+            <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+            <!-- Màn hình chờ bấm Cờ xanh -->
+            <div class="start-overlay" id="startOverlay">
+              <div class="start-card">
+                <div class="start-badge">Hành trình khám phá 6 năng lực</div>
+                <h1 class="start-title">Truy Tìm Kho Báu Quyết Định</h1>
+                <p class="start-desc">
+                  Cùng thợ săn kho báu vượt qua 20 trạm thử thách trên 6 hòn đảo để mở kho báu
+                  <strong>Ra quyết định có trách nhiệm</strong>!
+                </p>
+                <button type="button" class="primary-btn start-btn" id="btnStartGame">
+                  ▶ Bắt đầu hành trình
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Bảng tương tác cuộn được bên dưới (hoặc bên phải khi ngang) -->
+        <section class="interaction-panel" id="interactionPanel" aria-live="polite">
+          <!-- Thẻ thoại (SAY) -->
+          <div class="panel-card speech-card" id="speechCard" hidden>
+            <div class="speech-header">
+              <span class="speaker-tag" id="speakerTag">Thợ săn kho báu</span>
+              <button type="button" class="skip-btn" id="btnSkipWait">
+                Tiếp tục ⏭
+              </button>
+            </div>
+            <p class="speech-text" id="speechText"></p>
+            <div class="speech-timer-track" aria-hidden="true">
+              <div class="speech-timer-fill" id="speechTimerFill"></div>
+            </div>
+          </div>
+
+          <!-- Thẻ câu hỏi / tương tác (ASK) -->
+          <div class="panel-card prompt-card" id="promptCard" hidden>
+            <div class="prompt-header">
+              <span class="station-tag" id="stationTag">Trạm 1</span>
+            </div>
+            <p class="prompt-stem" id="promptStem"></p>
+
+            <!-- Vùng nút bấm A/B/C/D, OK hoặc xếp thứ tự Trạm 12 -->
+            <div class="prompt-controls" id="promptControls"></div>
+          </div>
+
+          <!-- Thẻ chờ ban đầu trước khi bấm Bắt đầu -->
+          <div class="panel-card idle-card" id="idleCard">
+            <p class="idle-hint">
+              Nhấn <strong>“Bắt đầu hành trình”</strong> trên sân khấu để khởi động trò chơi.
+            </p>
+          </div>
+
+          <!-- Thanh hành động khi đạt Chứng chỉ -->
+          <div class="panel-card certificate-card" id="certificateActions" hidden>
+            <p class="certificate-note">
+              Bạn đã hoàn thành hành trình và nhận Chứng nhận hoàn thành!
+            </p>
+            <button type="button" class="primary-btn replay-btn" id="btnReplay">
+              ↻ Chơi lại
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Ngăn kéo danh sách CHÌA KHOÁ KHO BÁU -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden>
+      <aside
+        class="inventory-drawer"
+        id="inventoryDrawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawerTitle"
+      >
+        <div class="drawer-header">
+          <h2 class="drawer-title" id="drawerTitle">🗝️ CHÌA KHOÁ KHO BÁU</h2>
+          <button type="button" class="drawer-close" id="btnCloseBag" aria-label="Đóng">
+            ✕
+          </button>
+        </div>
+        <div class="drawer-body" id="inventoryListContainer"></div>
+      </aside>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
